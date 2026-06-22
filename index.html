@@ -9,7 +9,6 @@
 </head>
 <body>
 
-<!-- SCOREBOARD -->
 <header class="scoreboard">
   <div class="scoreboard-inner">
     <div class="team-identity">
@@ -41,7 +40,6 @@
   </div>
 </header>
 
-<!-- NAV TABS -->
 <nav class="nav-tabs">
   <div class="nav-tab active" onclick="switchTab('overview',this)">Overview</div>
   <div class="nav-tab" onclick="switchTab('schedule',this)">Schedule</div>
@@ -74,7 +72,7 @@
     </div>
     <div class="sidebar-section">
       <span class="sidebar-label">Season Tools</span>
-      <div class="sidebar-item" onclick="saveData()">&#128190; Save</div>
+      <div class="sidebar-item" onclick="saveData()">&#128190; Save (Ctrl+S)</div>
       <div class="sidebar-item" onclick="rolloverRoster()">&#128260; Year Rollover</div>
       <div class="sidebar-item" onclick="exportData()">&#8595; Export JSON</div>
       <div class="sidebar-item" onclick="document.getElementById('import-file').click()">&#8593; Import JSON</div>
@@ -87,35 +85,16 @@
     <!-- OVERVIEW -->
     <div class="tab-panel active" id="tab-overview">
       <div class="overview-grid">
-        <div class="stat-card">
-          <span class="stat-card-val" id="ov-ppg" contenteditable="true" spellcheck="false">0.0</span>
-          <span class="stat-card-label" contenteditable="true" spellcheck="false">Points Per Game</span>
-          <span class="stat-card-sub" id="ov-ppg-rank" contenteditable="true" spellcheck="false">National Rank: --</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card-val" id="ov-yardspg" contenteditable="true" spellcheck="false">0.0</span>
-          <span class="stat-card-label" contenteditable="true" spellcheck="false">Total Yards/Game</span>
-          <span class="stat-card-sub" id="ov-yardspg-rank" contenteditable="true" spellcheck="false">National Rank: --</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-card-val" id="ov-defppg" contenteditable="true" spellcheck="false">0.0</span>
-          <span class="stat-card-label" contenteditable="true" spellcheck="false">Points Allowed/Game</span>
-          <span class="stat-card-sub" id="ov-defppg-rank" contenteditable="true" spellcheck="false">National Rank: --</span>
-        </div>
+        <div class="stat-card"><span class="stat-card-val" id="ov-ppg" contenteditable="true" spellcheck="false">0.0</span><span class="stat-card-label" contenteditable="true" spellcheck="false">Points Per Game</span><span class="stat-card-sub" id="ov-ppg-rank" contenteditable="true" spellcheck="false">National Rank: --</span></div>
+        <div class="stat-card"><span class="stat-card-val" id="ov-yardspg" contenteditable="true" spellcheck="false">0.0</span><span class="stat-card-label" contenteditable="true" spellcheck="false">Total Yards/Game</span><span class="stat-card-sub" id="ov-yardspg-rank" contenteditable="true" spellcheck="false">National Rank: --</span></div>
+        <div class="stat-card"><span class="stat-card-val" id="ov-defppg" contenteditable="true" spellcheck="false">0.0</span><span class="stat-card-label" contenteditable="true" spellcheck="false">Points Allowed/Game</span><span class="stat-card-sub" id="ov-defppg-rank" contenteditable="true" spellcheck="false">National Rank: --</span></div>
       </div>
       <div class="overview-bottom">
         <div>
-          <div class="section-header">
-            <span class="section-title" contenteditable="true" spellcheck="false">Season Highlights</span>
-            <button class="btn btn-ghost btn-sm" onclick="openModal('award-modal')">+ Add</button>
-          </div>
+          <div class="section-header"><span class="section-title" contenteditable="true" spellcheck="false">Season Highlights</span><button class="btn btn-ghost btn-sm" onclick="openModal('award-modal')">+ Add</button></div>
           <div class="section-line"></div>
           <div class="awards-list" id="highlights-list">
-            <div class="award-item">
-              <span class="award-icon">&#127942;</span>
-              <span class="award-text" contenteditable="true" spellcheck="false">Add your first milestone...</span>
-              <span class="award-year" contenteditable="true" spellcheck="false">2027</span>
-            </div>
+            <div class="award-item"><span class="award-icon">&#127942;</span><span class="award-text" contenteditable="true" spellcheck="false">Add your first milestone...</span><span class="award-year" contenteditable="true" spellcheck="false">2027</span></div>
           </div>
         </div>
         <div>
@@ -134,10 +113,8 @@
       </div>
       <div class="section-line"></div>
       <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>#</th><th>Date</th><th>H/A</th><th>Opponent</th><th>Opp Rank</th><th>Result</th><th>Score</th><th>Notes</th><th></th></tr></thead>
-          <tbody id="schedule-body"></tbody>
-        </table>
+        <table class="data-table"><thead><tr><th>#</th><th>Date</th><th>H/A</th><th>Opponent</th><th>Opp Rank</th><th>Result</th><th>Score</th><th>Notes</th><th></th></tr></thead>
+        <tbody id="schedule-body"></tbody></table>
         <button class="add-row-btn" onclick="addScheduleRow({})">+ Add Game</button>
       </div>
     </div>
@@ -146,13 +123,15 @@
     <div class="tab-panel" id="tab-roster">
       <div class="section-header">
         <span class="section-title" contenteditable="true" spellcheck="false">Team Roster</span>
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-ghost btn-sm" onclick="rolloverRoster()">&#128260; Roll to Next Year</button>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="roster-count" style="font-size:12px;color:var(--text-muted)"></span>
+          <button class="btn btn-ghost btn-sm" onclick="rolloverRoster()">&#128260; Roll Year</button>
+          <button class="btn btn-ghost btn-sm" onclick="openModal('screenshot-modal')">&#128247; Parse Screenshot</button>
           <button class="btn btn-primary btn-sm" onclick="openModal('player-modal')">+ Add Player</button>
         </div>
       </div>
       <div class="section-line"></div>
-      <div class="filter-bar">
+      <div class="filter-bar" id="roster-filters">
         <button class="filter-btn active" onclick="filterRoster('ALL',this)">All</button>
         <button class="filter-btn" onclick="filterRoster('QB',this)">QB</button>
         <button class="filter-btn" onclick="filterRoster('RB',this)">RB</button>
@@ -163,14 +142,13 @@
         <button class="filter-btn" onclick="filterRoster('LB',this)">LB</button>
         <button class="filter-btn" onclick="filterRoster('DB',this)">DB</button>
         <button class="filter-btn" onclick="filterRoster('ATH',this)">ATH</button>
-        <input class="filter-search" id="roster-search" placeholder="Search name..." oninput="renderRoster(null)">
+        <input class="filter-search" id="roster-search" placeholder="&#128269; Search name..." oninput="filterState.roster.search=this.value;renderRoster()">
       </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>#</th><th>Name</th><th>Pos</th><th>Year</th><th>Seasons</th><th>OVR</th><th>Stars</th><th>Ht</th><th>Wt</th><th>Hometown</th><th>Dev</th><th>Notes</th><th></th></tr></thead>
+      <div class="table-wrap" style="overflow-x:auto">
+        <table class="data-table sortable-table">
+          <thead id="roster-head"></thead>
           <tbody id="roster-body"></tbody>
         </table>
-        <button class="add-row-btn" onclick="openModal('player-modal')">+ Add Player</button>
       </div>
     </div>
 
@@ -178,88 +156,60 @@
     <div class="tab-panel" id="tab-recruiting">
       <div class="section-header">
         <span class="section-title" contenteditable="true" spellcheck="false">Recruiting Hub</span>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="rec-count" style="font-size:12px;color:var(--text-muted)"></span>
           <button class="btn btn-ghost btn-sm" onclick="openModal('screenshot-modal')">&#128247; Parse Screenshot</button>
           <button class="btn btn-purple btn-sm" onclick="openModal('portal-modal')">&#9889; Add Transfer</button>
           <button class="btn btn-primary btn-sm" onclick="openModal('bulk-modal')">+ Bulk Add</button>
         </div>
       </div>
       <div class="section-line"></div>
-      <div class="rec-hub-tabs">
-        <div class="rec-hub-tab active" onclick="switchRecTab('hs',this)">High School</div>
-        <div class="rec-hub-tab" onclick="switchRecTab('portal',this)">Transfer Portal</div>
-        <div class="rec-hub-tab" onclick="switchRecTab('board',this)">Full Board</div>
-        <div class="rec-hub-tab" onclick="switchRecTab('schools',this)">By School</div>
+
+      <!-- Filters -->
+      <div class="filter-bar" id="rec-filters-top">
+        <button class="filter-btn active" onclick="filterRec('type','ALL',this,'rec-filters-top')">All</button>
+        <button class="filter-btn" onclick="filterRec('type','HS',this,'rec-filters-top')">HS Only</button>
+        <button class="filter-btn" onclick="filterRec('type','Portal',this,'rec-filters-top')">&#9889; Portal Only</button>
+        <div class="filter-divider"></div>
+        <button class="filter-btn active" onclick="filterRec('status','ALL',this,'rec-filters-top')">All Status</button>
+        <button class="filter-btn" onclick="filterRec('status','committed',this,'rec-filters-top')">&#10003; Committed</button>
+        <button class="filter-btn" onclick="filterRec('status','target',this,'rec-filters-top')">&#128064; Targets</button>
+        <button class="filter-btn" onclick="filterRec('status','lost',this,'rec-filters-top')">&#10007; Lost</button>
+        <div class="filter-divider"></div>
+        <button class="filter-btn" onclick="filterRec('pos','ALL',this,'rec-filters-top')">All Pos</button>
+        <button class="filter-btn" onclick="filterRec('pos','QB',this,'rec-filters-top')">QB</button>
+        <button class="filter-btn" onclick="filterRec('pos','RB',this,'rec-filters-top')">RB</button>
+        <button class="filter-btn" onclick="filterRec('pos','WR',this,'rec-filters-top')">WR</button>
+        <button class="filter-btn" onclick="filterRec('pos','OL',this,'rec-filters-top')">OL</button>
+        <button class="filter-btn" onclick="filterRec('pos','DL',this,'rec-filters-top')">DL</button>
+        <button class="filter-btn" onclick="filterRec('pos','DB',this,'rec-filters-top')">DB</button>
+        <button class="filter-btn" onclick="filterRec('pos','LB',this,'rec-filters-top')">LB</button>
+        <input class="filter-search" id="rec-search" placeholder="&#128269; Search name, school..." oninput="filterState.recruits.search=this.value;renderRecruitsTable()">
       </div>
 
-      <div class="rec-hub-panel active" id="rechub-hs">
-        <div class="filter-bar">
-          <button class="filter-btn active" onclick="filterRec('status','ALL','hs',this)">All</button>
-          <button class="filter-btn" onclick="filterRec('status','committed','hs',this)">&#10003; Committed</button>
-          <button class="filter-btn" onclick="filterRec('status','target','hs',this)">&#128064; Targets</button>
-          <button class="filter-btn" onclick="filterRec('status','lost','hs',this)">&#10007; Lost</button>
-          <div class="filter-divider"></div>
-          <button class="filter-btn" onclick="filterRec('pos','ALL','hs',this)">All Pos</button>
-          <button class="filter-btn" onclick="filterRec('pos','QB','hs',this)">QB</button>
-          <button class="filter-btn" onclick="filterRec('pos','RB','hs',this)">RB</button>
-          <button class="filter-btn" onclick="filterRec('pos','WR','hs',this)">WR</button>
-          <button class="filter-btn" onclick="filterRec('pos','OL','hs',this)">OL</button>
-          <button class="filter-btn" onclick="filterRec('pos','DL','hs',this)">DL</button>
-          <button class="filter-btn" onclick="filterRec('pos','DB','hs',this)">DB</button>
-          <input class="filter-search" id="hs-search" placeholder="Search name or school..." oninput="renderRecruits('hs')">
-        </div>
-        <div class="recruit-grid" id="hs-recruit-grid"></div>
-        <div class="notes-area" id="recruiting-notes" contenteditable="true" spellcheck="false" data-placeholder="Recruiting board notes, visit schedule, crystal ball predictions..."></div>
+      <!-- Spreadsheet Table -->
+      <div class="table-wrap" style="overflow-x:auto">
+        <table class="data-table sortable-table">
+          <thead id="rec-head"></thead>
+          <tbody id="rec-body"></tbody>
+        </table>
       </div>
-
-      <div class="rec-hub-panel" id="rechub-portal">
-        <div class="filter-bar">
-          <button class="filter-btn active" onclick="filterRec('status','ALL','portal',this)">All</button>
-          <button class="filter-btn" onclick="filterRec('status','committed','portal',this)">&#10003; Signed</button>
-          <button class="filter-btn" onclick="filterRec('status','target','portal',this)">&#128064; Targeting</button>
-          <button class="filter-btn" onclick="filterRec('status','lost','portal',this)">&#10007; Missed</button>
-          <input class="filter-search" id="portal-search" placeholder="Search name or school..." oninput="renderRecruits('portal')">
-        </div>
-        <div class="recruit-grid" id="portal-recruit-grid"></div>
-      </div>
-
-      <div class="rec-hub-panel" id="rechub-board">
-        <div class="table-wrap">
-          <table class="data-table" id="board-table">
-            <thead><tr><th>Type</th><th>Name</th><th>Pos</th><th>Stars</th><th>Nat Rank</th><th>Pos Rank</th><th>St Rank</th><th>School</th><th>State</th><th>Status</th><th>Rating</th><th></th></tr></thead>
-            <tbody id="board-body"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="rec-hub-panel" id="rechub-schools">
-        <div class="school-filter-wrap">
-          <div class="school-list-panel">
-            <div class="school-list-title">Filter by School</div>
-            <div class="school-list-item active" onclick="filterBySchool('ALL',this)">All Schools <span class="school-count" id="school-count-all">0</span></div>
-            <div id="school-list-items"></div>
-          </div>
-          <div style="flex:1"><div class="recruit-grid" id="school-recruit-grid"></div></div>
-        </div>
-      </div>
+      <div style="margin-top:8px"><span style="font-size:11px;color:var(--text-muted)">Tip: Double-click a status badge to cycle through Target → Committed → Lost</span></div>
+      <div class="section-header" style="margin-top:24px"><span class="section-title" contenteditable="true" spellcheck="false">Board Notes</span></div>
+      <div class="section-line"></div>
+      <div class="notes-area" id="recruiting-notes" contenteditable="true" spellcheck="false" data-placeholder="Recruiting board notes, visit schedule, crystal ball predictions..."></div>
     </div>
 
     <!-- STATS -->
     <div class="tab-panel" id="tab-stats">
-      <div class="section-header">
-        <span class="section-title" contenteditable="true" spellcheck="false">Team Statistics</span>
-        <button class="btn btn-ghost btn-sm" onclick="addStatCategory()">+ Add Category</button>
-      </div>
+      <div class="section-header"><span class="section-title" contenteditable="true" spellcheck="false">Team Statistics</span><button class="btn btn-ghost btn-sm" onclick="addStatCategory()">+ Add Category</button></div>
       <div class="section-line"></div>
       <div class="stats-grid" id="stats-grid"></div>
     </div>
 
     <!-- MEDIA -->
     <div class="tab-panel" id="tab-media">
-      <div class="section-header">
-        <span class="section-title" contenteditable="true" spellcheck="false">Media Vault</span>
-        <button class="btn btn-primary btn-sm" onclick="triggerPhotoUpload()">+ Upload Screenshot</button>
-      </div>
+      <div class="section-header"><span class="section-title" contenteditable="true" spellcheck="false">Media Vault</span><button class="btn btn-primary btn-sm" onclick="triggerPhotoUpload()">+ Upload</button></div>
       <div class="section-line"></div>
       <div class="photo-grid" id="photo-grid"></div>
       <input type="file" id="photo-upload-input" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
@@ -270,21 +220,16 @@
       <div class="section-header"><span class="section-title" contenteditable="true" spellcheck="false">Dynasty History</span></div>
       <div class="section-line"></div>
       <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Year</th><th>Record</th><th>Conf</th><th>AP Rank</th><th>Bowl/Playoff</th><th>Result</th><th>Class Rank</th><th>OVR</th><th>Notes</th></tr></thead>
-          <tbody id="history-body"></tbody>
-        </table>
+        <table class="data-table"><thead><tr><th>Year</th><th>Record</th><th>Conf</th><th>AP Rank</th><th>Bowl/Playoff</th><th>Result</th><th>Class Rank</th><th>OVR</th><th>Notes</th></tr></thead>
+        <tbody id="history-body"></tbody></table>
       </div>
     </div>
 
   </main>
 </div>
 
-<!-- MODALS -->
 <div id="modals-container"></div>
-
 <div class="toast" id="toast"></div>
-
 <script src="app.js"></script>
 </body>
 </html>
